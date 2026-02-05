@@ -1,12 +1,10 @@
 # Portfolio Part 1: Component Brainstorming
 
-- **Name**: <!-- TODO: fill with first and last name (e.g., Brutus Buckeye) then delete this comment -->
-- **Dot Number**: <!-- TODO: fill with OSU dot number (e.g., buckeye.17) then delete this comment -->
-- **Due Date**: <!-- TODO: fill with due date and time (e.g., 10/17 @ 3:10 PM EST) then delete this comment -->
+- **Name**: Alina Liu
+- **Dot Number**: liu.12278
+- **Due Date**: 02/06 @12:40PM EST
 
 ## Assignment Overview
-
-<!-- TODO: read the assignment overview then delete this comment -->
 
 The overall goal of the portfolio project is to have you design and implement
 your own OSU component. There are no limits to what you choose to design and
@@ -29,8 +27,6 @@ implement.
 
 ## Assignment Checklist
 
-<!-- TODO: browse the checklist then delete this comment -->
-
 To be sure you have completed everything on this assignment, we have littered
 this document with TODO comments. You can browse all of them in VSCode by
 opening the TODOs window from the sidebar. The icon looks like a tree and will
@@ -52,8 +48,6 @@ to the tree diagram (you may remove this one as well):
 
 ## Assignment Learning Objectives
 
-<!-- TODO: read the assignment learning objectives then delete this comment -->
-
 Without learning objectives, there really is no clear reason why a particular
 assessment or activity exists. Therefore, to be completely transparent, here is
 what we're hoping you will learn through this particular aspect of the portfolio
@@ -66,8 +60,6 @@ project. Specifically, students should be able to:
    discipline
 
 ## Assignment Rubric: 10 Points
-
-<!-- TODO: read the assignment rubric then delete this comment -->
 
 Again, to be completely transparent, most of the portfolio project, except the
 final submission, is designed as a formative assessment. Formative assessments
@@ -106,23 +98,18 @@ Below is further rationale/explanation for the rubric items above:
 > brainstorming. Plus it helps us get to know you better! Feel free to share
 > images in this section.
 
-<!-- TODO: briefly talk about your interests then delete this comment.
-Also, protip: you can preview what your response looks like by hitting
-the magnifying glass icon in the upper-right corner or pressing CTRL+K and
-then V. This kind of button combination is called a chord, for whatever
-reason -->
+My current goal is to pursue a PhD where I can study generative AI. Right now, I am especially interested in understanding the ability of AI systems to generate novel ideas and what factors influence that process. Because AI is constantly evolving, I recognize that my specific interests within the field may change as new discoveries are made, but I am motivated by the broader question of how creativity and originality can emerge in artificial systems.
+At present, I am conducting research at OSU with a professor, where we study multi-agent systems and how they can be used to enhance AI ecosystems. This work has shaped how I think about AI not just as individual models, but as systems of interacting agents whose behavior emerges from their structure and interactions.
+I do not yet know exactly what I want to do after completing my PhD, but I hope to be in a position where I can create real change in how people interact with AI systems and how those systems influence society.
+Beyond my academic interests, my hobbies include traditional and digital art, reading, doing math, and playing tennis.
 
 ## Assignment
-
-<!-- TODO: read the assignment section then delete this comment -->
 
 As previously stated, you are tasked with brainstorming 3 possible components.
 To aid you in this process, we have provided [some example components][example-components]
 that may help you in your brainstorming. All of these components were made at
 some point by one of your peers, so you should feel confident that you can
 accomplish any of them.
-
-<!-- TODO: browse the list of possible projects then delete this comment -->
 
 There is no requirement that you use any of the components listed above.
 If you want to model something else, go for it! Very common early object
@@ -142,8 +129,6 @@ list-like components that have different ways of manipulating the data. Think
 about different ways you might allow a client to manipulate your component.
 
 ### Example Component
-
-<!-- TODO: review this example component then delete this comment -->
 
 To help you brainstorm a few components, we've provided an example below of a
 component you already know well: NaturalNumber. We highly recommend that you
@@ -211,68 +196,95 @@ will likely refine your design to make your implementation easier to use.
 
 > Please use this section to share your designs.
 
-- Component Design #1: <!-- TODO: give component a name then delete this comment -->
+- Component Design #1: TokenConfidenceStream
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - A mutable component that stores a time-ordered stream of generated tokens paired with numeric confidence/uncertainty metadata
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - newStream()
+    - addEntry(String token, double confidence)
+    - removeNextEntry() → returns (token, confidence) - length() → int
+    - clear()
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
+    - peekNextToken() → String
+    - peekNextConfidence() → double
+    - containsToken(String t) → boolean
+    - averageConfidence() → double
+    - minConfidence() → double
+    - maxConfidence() → double
+    - toTokenString() → String (tokens joined in order)
+    - entriesBelow(double threshold) → int
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, entries are appended as tokens arrive.
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, tokens will need internal representation: (token, confidence) pair.
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - No required enums.
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes. Secondary methods can be implemented by traversing the stream using removeNextEntry and addEntry to restore state.
 
-- Component Design #2: <!-- TODO: give component a name then delete this comment -->
-  - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+- Component Design #2: Agent Memory Ledger
+  - **Description**: A mutable component that stores a structured “ledger” of memory records for a multi-agent system.
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - newLedger()
+    - addRecord(String agentId, String content, double weight)
+    - removeOldestRecord(String agentId) → returns record
+    - size(String agentId) → int
+    - clearAgent(String agentId)
+    - clearAll()
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
+    - getMostRecent(String agentId) → record
+    - getTopKByWeight(String agentId, int k) → Sequence<record>
+    - containsContent(String agentId, String substring) → boolean
+    - updateWeight(String agentId, int recordIndex, double newWeight)     - pruneBelowWeight(String agentId, double threshold) → int removed
+    - mergeFrom(AgentMemoryLedger other)
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      Yes. A “ledger” is intended to evolve: agents add memories, weights may update, and pruning/removal occurs to manage capacity and relevance.
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      Yes. Each record naturally contains multiple fields (agentId, content, weight, maybe timestamp).
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      No I don't think so. Not sure why.
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      Yes. Secondary methods can be implemented by iterating through an agent’s records using removeOldestRecord and addRecord to restore order.
 
-- Component Design #3: <!-- TODO: give component a name then delete this comment -->
+- Component Design #3: HallucinationRiskEstimator
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - A component that maintains and computes a numeric “hallucination risk” score for generated text or claims.
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - newEstimator()
+    - addClaim(String claimText, double riskScore)
+    - removeNextClaim() → returns (claimText, riskScore)
+    - claimCount() → int
+    - clear()
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
+    - overallRiskMean() → double
+    - overallRiskMax() → double
+    - claimsAbove(double threshold) → int
+    - getHighestRiskClaim() → (claimText, riskScore)
+    - normalizeRisks(double min, double max)
+    - toReportString() → String (human-readable summary)
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes. In typical usage, claims are added as they are extracted from a response, and then consumed/processed to produce a report.
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes. The abstract state is a sequence of (claim, riskScore) pairs.
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - No enums required.
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes. Secondary computations can be done by traversing all claims using removeNextClaim, accumulating stats, then re-adding them in order with addClaim to restore the estimator state.
 
 ## Post-Assignment
 
@@ -280,8 +292,6 @@ The following sections detail everything that you should do once you've
 completed the assignment.
 
 ### Changelog
-
-<!-- TODO: create CHANGELOG then delete this comment -->
 
 At the end of every assignment, you should update the
 [CHANGELOG.md](../../CHANGELOG.md) file found in the root of the project folder.
@@ -299,13 +309,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/) of
 the following form: YYYY.0M.0D.
 
-## YYYY.MM.DD
+## 2025.02.06
 
 ### Added
 
-- Designed a <!-- insert name of component 1 here --> component
-- Designed a <!-- insert name of component 2 here --> component
-- Designed a <!-- insert name of component 3 here --> component
+- Designed a TokenConfidenceStream component
+- Designed a Agent Memory Ledger component
+- Designed a HallucinationRiskEstimator component
 ```
 
 Here `YYYY.MM.DD` would be the date of your submission, such as 2024.04.21.
@@ -320,8 +330,6 @@ of development.
 
 ### Submission
 
-<!-- TODO: read the submission instructions then delete this comment -->
-
 If you have completed the assignment using this template, we recommend that
 you convert it to a PDF before submission. If you're not sure how, check out
 this [Markdown to PDF guide][markdown-to-pdf-guide]. However, PDFs should be
@@ -330,11 +338,7 @@ all your work is there before submitting. For future assignments, you will
 just be submitting a link to a pull request. This will be the only time
 you have to submit any PDFs.
 
-<!-- TODO: upload a PDF of this document and the CHANGELOG to Carmen then delete this comment -->
-
 ### Peer Review
-
-<!-- TODO: review the peer review guidelines then delete this comment -->
 
 Following the completion of this assignment, you will be assigned three
 students' component brainstorming assignments for review. Your job during the
